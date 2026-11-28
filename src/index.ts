@@ -2,6 +2,7 @@ import 'dotenv/config';
 import { Client, Collection, GatewayIntentBits, Events } from 'discord.js';
 
 import { pingCommand } from './commands/ping.js';
+import { createLavalink } from './music/lavalink.js';
 
 const token = process.env.DISCORD_TOKEN;
 
@@ -10,8 +11,11 @@ if (!token) {
 }
 
 const client = new Client({
-  intents: [GatewayIntentBits.Guilds],
+  intents: [GatewayIntentBits.Guilds, GatewayIntentBits.GuildVoiceStates],
 });
+
+// Initialize Lavalink before logging in to Discord.
+const shoukaku = createLavalink(client);
 
 const commands = new Collection<string, typeof pingCommand>();
 
