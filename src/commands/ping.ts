@@ -3,10 +3,12 @@ import {
   type ChatInputCommandInteraction,
 } from 'discord.js';
 
-export const pingCommand = {
+import type { BotCommand } from './types.js';
+
+export const pingCommand: BotCommand = {
   data: new SlashCommandBuilder()
     .setName('ping')
-    .setDescription('Check if the bot is responding'),
+    .setDescription('Check if the bot is responding.'),
 
   async execute(interaction: ChatInputCommandInteraction) {
     await interaction.reply({

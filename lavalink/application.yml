@@ -3,9 +3,13 @@ server:
   address: 127.0.0.1
 
 lavalink:
+  plugins:
+    - dependency: 'dev.lavalink.youtube:youtube-plugin:1.18.2'
+      snapshot: false
   server:
     password: 'MY_LAVALINK_PASSWORD'
     sources:
+      youtube: false
       bandcamp: true
       soundcloud: true
       twitch: true
@@ -29,3 +33,10 @@ logging:
   level:
     root: INFO
     lavalink: INFO
+
+plugins:
+  youtube:
+    enabled: true
+    allowSearch: true
+    allowDirectVideoIds: true
+    allowDirectPlaylistIds: true

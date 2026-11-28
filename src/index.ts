@@ -1,8 +1,10 @@
 import 'dotenv/config';
 import { Client, Collection, GatewayIntentBits, Events } from 'discord.js';
-
 import { pingCommand } from './commands/ping.js';
 import { createLavalink } from './music/lavalink.js';
+import { MusicManager } from './music/player-manager.js';
+import { playCommand } from './commands/play.js';
+import type { BotCommand } from './commands/types.js';
 
 const token = process.env.DISCORD_TOKEN;
 
@@ -16,10 +18,11 @@ const client = new Client({
 
 // Initialize Lavalink before logging in to Discord.
 const shoukaku = createLavalink(client);
-
-const commands = new Collection<string, typeof pingCommand>();
+const musicManager = new MusicManager(shoukaku);
+const commands = new Collection<string, BotCommand>();
 
 commands.set(pingCommand.data.name, pingCommand);
+commands.set(playCommand.data.name, playCommand);
 
 client.once(Events.ClientReady, readyClient => {
   console.log(`Logged in as ${readyClient.user.tag}`);
@@ -34,7 +37,7 @@ client.on(Events.InteractionCreate, async interaction => {
   if (!command) return;
 
   try {
-    await command.execute(interaction);
+    await command.execute(interaction, musicManager);
   } catch (error) {
     console.error(`Error executing /${interaction.commandName}:`, error);
 
